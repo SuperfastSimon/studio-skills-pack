@@ -1,0 +1,5 @@
+# Adjust Disallow for private app routes (e.g. /app, /dashboard, /api).
+User-agent: *
+Allow: /
+
+Sitemap: https://[DOMAIN]/sitemap.xml

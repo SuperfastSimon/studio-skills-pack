@@ -1,0 +1,17 @@
+# Fragment for .pre-commit-config.yaml
+# Local only — not a control. CI remains the authority (--no-verify exists).
+# Use light mode: full SEO chrome does not belong on every commit.
+
+- repo: local
+  hooks:
+    - id: mvp-ship-gate
+      name: mvp-ship-gate (light)
+      entry: bash tools/mvp-ship-gate/validate.sh . light
+      language: system
+      pass_filenames: false
+      always_run: false
+      files: |
+        (?x)^(
+          README\.md|TERMS\.md|VOORWAARDEN\.md|PRIVACY\.md|UX_NOTES\.md|
+          .*\.(html|htm|jsx|tsx|vue|astro|mdx)
+        )$
